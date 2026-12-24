@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fabian — Diseño y desarrollo de webs y apps</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#EDF0F6;--surface:#FFFFFF;--ink:#0F1A33;--muted:#55607A;--line:#D5DBE8;--accent:#2B52F5;--accent-ink:#FFFFFF;--soft:#DCE3FF;--mint:#B9F0D6;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Figtree","Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1224;--surface:#151D36;--ink:#EAEEFB;--muted:#9AA6C6;--line:#26304F;--accent:#7D95FF;--accent-ink:#0C1224;--soft:#222E5C;--mint:#2E6B53;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1224;--surface:#151D36;--ink:#EAEEFB;--muted:#9AA6C6;--line:#26304F;--accent:#7D95FF;--accent-ink:#0C1224;--soft:#222E5C;--mint:#2E6B53;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,8vw,5rem);font-weight:800}
+h2{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:700}
+h3{font-size:1.3rem;font-weight:700}
+p{margin:0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-family:var(--display);font-weight:800;font-size:1.15rem;text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:500;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+@media(max-width:560px){nav ul li:nth-child(-n+2){display:none}}
+.hero{display:grid;gap:40px;padding:36px 0 80px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.15fr .85fr}}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34em;margin:22px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .15s}
+/* maqueta: ventana + teléfono */
+.mock{position:relative;height:340px;max-width:440px;width:100%;margin:0 auto}
+.win{position:absolute;left:0;top:10px;width:86%;height:250px;background:var(--surface);border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.win .bar{height:30px;border-bottom:2px solid var(--ink);display:flex;gap:6px;align-items:center;padding:0 12px}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.sk{border-radius:6px;background:var(--soft);display:block}
+.win .body{padding:16px;display:grid;gap:10px}
+.phone{position:absolute;right:0;bottom:0;width:36%;height:290px;background:var(--surface);border:2px solid var(--ink);border-radius:28px;padding:18px 12px;display:grid;gap:9px;align-content:start;box-shadow:0 0 0 8px var(--bg)}
+.phone .sk.hot{background:var(--accent)}
+.phone .sk.mint{background:var(--mint)}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+section{padding:70px 0;border-top:2px solid var(--line)}
+.sec-head{display:grid;gap:10px;margin-bottom:36px;max-width:40em}
+.sec-head p{color:var(--muted)}
+.cases{display:grid;gap:26px}
+.case{background:var(--surface);border:2px solid var(--ink);border-radius:22px;overflow:hidden;display:grid}
+@media(min-width:760px){.case{grid-template-columns:1fr 1fr}.case:nth-child(even) .shot{order:2}}
+.shot{min-height:230px;padding:26px;display:grid;place-items:center;background:var(--soft)}
+.shot.alt{background:var(--mint)}
+.shot .frame{width:min(260px,100%);background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:8px}
+.info{padding:28px;display:grid;gap:14px;align-content:center}
+.tag{font-size:.88rem;color:var(--muted);font-weight:500}
+dl{margin:0;display:grid;gap:10px}
+dt{font-weight:700;font-size:.95rem}
+dd{margin:0;color:var(--muted);font-size:.98rem}
+.note{font-size:.9rem;color:var(--muted);border-left:4px solid var(--accent);padding-left:12px}
+.services{display:grid;gap:18px}
+@media(min-width:760px){.services{grid-template-columns:repeat(3,1fr)}}
+.svc{padding:26px;border:2px solid var(--line);border-radius:18px;background:var(--surface)}
+.svc p{color:var(--muted);margin-top:10px;font-size:.98rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:14px;padding:20px 0;border-bottom:2px solid var(--line)}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:1.8rem;color:var(--accent)}
+.steps b{display:block;font-family:var(--display);font-size:1.15rem}
+.steps span{color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools span{padding:9px 18px;border:2px solid var(--ink);border-radius:999px;font-weight:500;background:var(--surface)}
+.contact{background:var(--accent);color:var(--accent-ink);border-radius:28px;padding:clamp(28px,6vw,64px);display:grid;gap:22px}
+.contact p{max-width:32em;opacity:.92;font-size:1.1rem}
+.contact .btn{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink);justify-self:start}
+.contact .links{display:flex;gap:20px;flex-wrap:wrap;font-weight:600}
+footer{padding:30px 0 40px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Principal">
+    <a class="logo" href="#inicio">Fabian</a>
+    <ul>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div>
+      <h1>Webs y apps que tus clientes entienden a la primera.</h1>
+      <p class="lead">Soy diseñador y desarrollador digital. Convierto las ideas de tu marca en páginas web y aplicaciones claras, rápidas y fáciles de usar.</p>
+      <div class="btns">
+        <a class="btn primary" href="#proyectos">Ver mis proyectos</a>
+        <a class="btn" href="#contacto">Hablemos de tu proyecto</a>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="body">
+          <span class="sk" style="height:22px;width:55%;background:var(--ink)"></span>
+          <span class="sk" style="height:10px;width:80%"></span>
+          <span class="sk" style="height:10px;width:65%"></span>
+          <span class="sk pulse" style="height:34px;width:34%;background:var(--accent);border-radius:99px"></span>
+          <span class="sk" style="height:62px;width:100%"></span>
+        </div>
+      </div>
+      <div class="phone">
+        <span class="sk" style="height:12px;width:50%;background:var(--ink)"></span>
+        <span class="sk mint" style="height:70px"></span>
+        <span class="sk" style="height:10px"></span>
+        <span class="sk" style="height:10px;width:70%"></span>
+        <span class="sk hot pulse" style="height:30px;border-radius:99px"></span>
+        <span class="sk" style="height:40px"></span>
+      </div>
+    </div>
+  </header>
+
+  <section id="proyectos">
+    <div class="sec-head">
+      <h2>Proyectos</h2>
+      <p>Cada proyecto explica el problema, lo que hice yo y el resultado.</p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <div class="shot"><div class="frame">
+          <span class="sk" style="height:14px;width:60%;background:var(--ink)"></span>
+          <span class="sk" style="height:60px"></span>
+          <span class="sk" style="height:10px"></span>
+          <span class="sk" style="height:26px;width:40%;background:var(--accent);border-radius:99px"></span>
+        </div></div>
+        <div class="info">
+          <span class="tag">Página web · Tienda en línea</span>
+          <h3>Nombre del proyecto 1</h3>
+          <dl>
+            <dt>El problema</dt><dd>Describe en una frase qué no funcionaba (por ejemplo: pocas ventas desde el celular).</dd>
+            <dt>Lo que hice</dt><dd>Diseño en Figma, prototipo y desarrollo de la página.</dd>
+            <dt>El resultado</dt><dd>Un dato concreto (por ejemplo: +35 % de compras desde móvil).</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="case">
+        <div class="shot alt"><div class="frame" style="width:150px;border-radius:24px">
+          <span class="sk" style="height:12px;width:50%;background:var(--ink)"></span>
+          <span class="sk" style="height:80px;background:var(--mint)"></span>
+          <span class="sk" style="height:10px"></span>
+          <span class="sk" style="height:26px;background:var(--accent);border-radius:99px"></span>
+        </div></div>
+        <div class="info">
+          <span class="tag">App móvil · Reservas</span>
+          <h3>Nombre del proyecto 2</h3>
+          <dl>
+            <dt>El problema</dt><dd>Qué necesitaban resolver los usuarios.</dd>
+            <dt>Lo que hice</dt><dd>Investigación, flujo de pantallas, diseño de interfaz y prototipo.</dd>
+            <dt>El resultado</dt><dd>Lo que se logró o aprendió con las pruebas.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="case">
+        <div class="shot"><div class="frame">
+          <span class="sk" style="height:14px;width:45%;background:var(--ink)"></span>
+          <span class="sk" style="height:10px"></span>
+          <span class="sk" style="height:10px;width:75%"></span>
+          <span class="sk" style="height:50px"></span>
+        </div></div>
+        <div class="info">
+          <span class="tag">Rediseño · Web de una marca</span>
+          <h3>Nombre del proyecto 3</h3>
+          <dl>
+            <dt>El problema</dt><dd>Qué fallaba en el diseño original.</dd>
+            <dt>Lo que hice</dt><dd>Nueva estructura, estilo visual y versión adaptada a celular.</dd>
+            <dt>El resultado</dt><dd>Antes y después, con una mejora medible.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+    <p class="note" style="margin-top:26px">Sustituye estos ejemplos por tus proyectos reales. Si aún no tienes clientes, usa rediseños o apps que inventaste tú.</p>
+  </section>
+
+  <section id="servicios">
+    <div class="sec-head">
+      <h2>Qué puedo hacer por tu marca</h2>
+    </div>
+    <div class="services">
+      <div class="svc"><h3>Páginas web</h3><p>Sitios corporativos, tiendas en línea y landing pages que cargan rápido y se ven bien en cualquier pantalla.</p></div>
+      <div class="svc"><h3>Apps móviles</h3><p>Diseño de interfaz y prototipos para apps de iOS y Android, pensados desde el usuario.</p></div>
+      <div class="svc"><h3>Rediseño UX/UI</h3><p>Mejoro lo que ya tienes: menos pasos, más claridad y más conversiones.</p></div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="sec-head">
+      <h2>Cómo trabajo</h2>
+    </div>
+    <ol class="steps">
+      <li><div><b>Escucho</b><span>Entiendo tu marca, tus clientes y qué quieres lograr.</span></div></li>
+      <li><div><b>Diseño</b><span>Bocetos y prototipo en Figma para que lo veas antes de construirlo.</span></div></li>
+      <li><div><b>Desarrollo</b><span>Programo la web o app y la pruebo en distintos dispositivos.</span></div></li>
+      <li><div><b>Lanzo y mejoro</b><span>Publico, reviso resultados y ajusto lo necesario.</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Herramientas</h2></div>
+    <div class="tools"><span>Figma</span><span>HTML y CSS</span><span>JavaScript</span><span>React</span><span>Webflow</span><span>Prototipado</span></div>
+  </section>
+
+  <section id="contacto">
+    <div class="contact">
+      <h2>¿Tienes un proyecto en mente?</h2>
+      <p>Cuéntame qué necesita tu marca y te respondo en menos de 48 horas.</p>
+      <a class="btn" href="mailto:contact.mfdigitalsolutions@gmail.com">Escríbeme por correo</a>
+      <div class="links">
+        <span>contact.mfdigitalsolutions@gmail.com</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Fabian. Diseño y desarrollo de webs y apps.</footer>
+</div>
+</body>
+</html>
